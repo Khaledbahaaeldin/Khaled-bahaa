@@ -7,7 +7,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
   const external = project.kind === "card";
   const primary = project.links?.[0]?.href;
   const href = external ? primary! : `/work/${project.slug}`;
-  const site = external ? project.links?.[1] : undefined;
+  const site = project.links?.find((l) => l.label === "Website");
   const number = String(index + 1).padStart(2, "0");
   const titleSize = `min(19vw, calc((100vw - 4rem) / ${(project.title.length * 0.52).toFixed(2)}))`;
 
@@ -24,6 +24,14 @@ export function ProjectRow({ project, index }: { project: Project; index: number
     <TransitionLink href={href} className="after:absolute after:inset-0 after:content-['']">
       {project.title}
     </TransitionLink>
+  );
+
+  const enter =
+    "relative z-10 flex h-14 w-12 items-center justify-center rounded-lg border border-fg transition-colors duration-300 group-hover:bg-[var(--accent)] group-hover:text-bg hover:bg-[var(--accent)] hover:text-bg";
+  const arrow = (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <path d="M4 3v7h9M10 7l3 3-3 3" />
+    </svg>
   );
 
   return (
@@ -68,26 +76,24 @@ export function ProjectRow({ project, index }: { project: Project; index: number
           </div>
 
           <div data-reveal className="flex items-end justify-between gap-4">
+            <span className="label">{project.role}</span>
             {site ? (
               <a
                 href={site.href}
                 target="_blank"
                 rel="noopener"
-                className="label relative z-10 underline underline-offset-4 hover:text-fg"
+                aria-label={`Open the ${project.title} website`}
+                data-cursor="view"
+                data-cursor-label="Visit"
+                className={enter}
               >
-                {site.label} ↗
+                {arrow}
               </a>
             ) : (
-              <span className="label">{project.role}</span>
+              <span aria-hidden="true" className={enter}>
+                {arrow}
+              </span>
             )}
-            <span
-              aria-hidden="true"
-              className="flex h-14 w-12 items-center justify-center rounded-lg border border-fg transition-colors duration-300 group-hover:bg-[var(--accent)] group-hover:text-bg"
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.3">
-                <path d="M4 3v7h9M10 7l3 3-3 3" />
-              </svg>
-            </span>
           </div>
         </div>
       </div>

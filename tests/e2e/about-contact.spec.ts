@@ -44,3 +44,13 @@ test("social links open in a new tab safely", async ({ page }) => {
     "https://github.com/Khaledbahaaeldin",
   );
 });
+
+test("about shows the portrait and the numbers from the projects", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("img", { name: /Portrait of Khaled/ })).toBeAttached();
+  const numbers = page.locator("#about dl").first();
+  await expect(numbers).toContainText("85K+");
+  await expect(numbers).toContainText("295");
+  await expect(numbers).toContainText("140+");
+  await expect(numbers).toContainText("92%");
+});

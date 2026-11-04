@@ -13,8 +13,16 @@ test("emberbyte links out to the repo in a new tab", async ({ page }) => {
   await expect(link).toHaveAttribute("href", "https://github.com/Khaledbahaaeldin/Emberbyte");
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", /noopener/);
-  const site = page.locator("[data-row]").nth(0).getByRole("link", { name: /Website/ });
+  const site = page.locator("[data-row]").nth(0).getByRole("link", { name: /website/i });
   await expect(site).toHaveAttribute("href", "https://emberbyte-site.vercel.app");
+});
+
+test("mindex opens its live site from the enter button", async ({ page }) => {
+  await page.goto("/");
+  const site = page.locator("[data-row]").nth(1).getByRole("link", { name: /website/i });
+  await expect(site).toHaveAttribute("href", "https://www.mindexio.com");
+  await expect(site).toHaveAttribute("target", "_blank");
+  await expect(site).toHaveAttribute("rel", /noopener/);
 });
 
 test("mindex and literaryhub open their case studies", async ({ page }) => {

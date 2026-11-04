@@ -38,6 +38,7 @@ export const projects: Project[] = [
     summary:
       "An AI document-chat platform in production: upload documents, ask questions, get page-referenced answers.",
     accent: "#7C8CF8",
+    links: [{ label: "Website", href: "https://www.mindexio.com" }],
     stack: ["TypeScript", "Docker Compose", "Celery", "Redis", "PostgreSQL", "ChromaDB"],
     facts: [
       "Lead end-to-end architecture of a production AI platform",

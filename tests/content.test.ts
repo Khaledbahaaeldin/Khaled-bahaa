@@ -24,13 +24,17 @@ describe("content pinned to the design spec", () => {
     expect(hrefs).toContain("https://emberbyte-site.vercel.app");
   });
 
-  it("mindex and literaryhub are link-less case studies", () => {
+  it("mindex and literaryhub are case studies; only mindex has a live site", () => {
     for (const slug of ["mindex", "literaryhub"]) {
       const p = find(slug);
       expect(p.kind).toBe("case-study");
-      expect(p.links).toBeUndefined();
+      if (slug === "literaryhub") expect(p.links).toBeUndefined();
       expect(p.caseStudy).toBeDefined();
     }
+  });
+
+  it("mindex links to its live site", () => {
+    expect(find("mindex").links).toEqual([{ label: "Website", href: "https://www.mindexio.com" }]);
   });
 
   it("the translation platform is a minor item", () => {

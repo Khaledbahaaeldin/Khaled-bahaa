@@ -20,7 +20,7 @@ export function Header() {
           data-cursor="view"
           data-cursor-label="Work"
           aria-label="Scroll to work"
-          className="inline-flex items-center gap-2"
+          className="hidden items-center gap-2 md:inline-flex"
         >
           <span className="hidden md:inline">Work</span>
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current">
