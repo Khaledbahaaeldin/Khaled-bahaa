@@ -39,7 +39,8 @@ test("open from home, then back returns to the work list", async ({ page }) => {
 
 test("next project link loops between the case studies", async ({ page }) => {
   await page.goto("/work/mindex");
-  await page.getByRole("link", { name: "LiteraryHub" }).last().click({ force: true });
+  await page.getByRole("link", { name: "LiteraryHub" }).last().focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/work\/literaryhub$/);
 });
 

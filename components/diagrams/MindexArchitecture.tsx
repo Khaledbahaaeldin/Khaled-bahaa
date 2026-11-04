@@ -81,19 +81,19 @@ export function MindexArchitecture() {
         </text>
 
         <g stroke="var(--fg)" strokeWidth="1.2" opacity="0.55">
-          <path data-draw d="M150 200 H240" />
-          <path data-draw d="M400 180 C440 180 440 110 490 110" />
-          <path data-draw d="M400 200 H490" />
-          <path data-draw d="M400 220 C440 220 440 290 490 290" />
-          <path data-draw d="M660 110 C700 110 730 160 790 190" />
+          <path data-draw d="M150 200 H235" />
+          <path data-draw d="M420 180 C455 180 455 110 490 110" />
+          <path data-draw d="M420 200 H490" />
+          <path data-draw d="M420 220 C455 220 455 290 490 290" />
+          <path data-draw d="M660 110 C710 110 730 160 770 190" />
         </g>
 
         <Node x={30} y={160} w={120} h={80} title="Clients" />
-        <Node x={240} y={150} w={160} h={100} title="API" sub="295 endpoints · 29 routers" accent />
+        <Node x={235} y={150} w={185} h={100} title="API" sub="295 endpoints · 29 routers" accent />
         <Node x={490} y={70} w={170} h={80} title="Task queues" sub="Celery + Redis" />
         <Node x={490} y={160} w={170} h={80} title="PostgreSQL" sub="app + real-time state" />
         <Node x={490} y={250} w={170} h={80} title="ChromaDB" sub="vector search" />
-        <Node x={790} y={140} w={150} h={100} title="Third-party APIs" sub="+ multimodal ingestion" />
+        <Node x={770} y={140} w={180} h={100} title="Third-party APIs" sub="+ multimodal ingestion" />
       </svg>
     </DiagramFrame>
   );

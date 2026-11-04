@@ -1,6 +1,8 @@
 import { Hero } from "@/components/Hero";
 import { WorkList } from "@/components/WorkList";
 import { MoreWork } from "@/components/MoreWork";
+import { About } from "@/components/About";
+import { Contact } from "@/components/Contact";
 
 export default function Home() {
   return (
@@ -15,8 +17,8 @@ export default function Home() {
         <WorkList />
         <MoreWork />
       </section>
-      <section id="about" aria-label="About" />
-      <section id="contact" aria-label="Contact" />
+      <About />
+      <Contact />
     </main>
   );
 }
