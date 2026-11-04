@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { projects } from "@/content/projects";
+import { profile } from "@/content/profile";
+import { timeline } from "@/content/timeline";
+
+const find = (slug: string) => projects.find((p) => p.slug === slug)!;
+
+describe("content pinned to the design spec", () => {
+  it("lists projects in the spec order", () => {
+    expect(projects.map((p) => p.slug)).toEqual([
+      "emberbyte",
+      "mindex",
+      "literaryhub",
+      "translation-platform",
+    ]);
+  });
+
+  it("emberbyte is a card with repo and site links", () => {
+    const e = find("emberbyte");
+    expect(e.kind).toBe("card");
+    expect(e.accent).toBe("#FF7A3D");
+    const hrefs = (e.links ?? []).map((l) => l.href);
+    expect(hrefs).toContain("https://github.com/Khaledbahaaeldin/Emberbyte");
+    expect(hrefs).toContain("https://emberbyte-site.vercel.app");
+  });
+
+  it("mindex and literaryhub are link-less case studies", () => {
+    for (const slug of ["mindex", "literaryhub"]) {
+      const p = find(slug);
+      expect(p.kind).toBe("case-study");
+      expect(p.links).toBeUndefined();
+      expect(p.caseStudy).toBeDefined();
+    }
+  });
+
+  it("the translation platform is a minor item", () => {
+    expect(find("translation-platform").kind).toBe("minor");
+  });
+
+  it("mindex facts carry the CV numbers", () => {
+    const text = find("mindex").facts.join(" ");
+    for (const needle of ["85,000+", "295", "29 router", "6 services"]) {
+      expect(text).toContain(needle);
+    }
+  });
+
+  it("literaryhub facts carry the CV numbers", () => {
+    const text = find("literaryhub").facts.join(" ");
+    for (const needle of ["92%", "Rouge F1 0.95", "5 AI models"]) {
+      expect(text).toContain(needle);
+    }
+  });
+
+  it("contains nothing the spec forbids", () => {
+    const everything = JSON.stringify({ projects, profile, timeline });
+    expect(everything).not.toMatch(/monofix|khaled-bahaaeldin|\+20|109 695|6\.html/i);
+  });
+
+  it("profile uses the correct public handles", () => {
+    expect(profile.github).toBe("https://github.com/Khaledbahaaeldin");
+    expect(profile.linkedin).toBe("https://linkedin.com/in/Khaledbahaaeldin");
+    expect(profile.email).toBe("khaled.b.20251@gmail.com");
+  });
+
+  it("timeline has the four roles including teaching", () => {
+    expect(timeline.map((t) => t.org)).toEqual([
+      "Mindex IO",
+      "Alamein International University",
+      "Virginia Tech",
+      "Louisville Automation & Robotics Research Institute",
+    ]);
+    expect(timeline[1].role).toContain("Teaching Assistant");
+  });
+});
