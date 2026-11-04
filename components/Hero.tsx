@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { profile } from "@/content/profile";
 import { ease, prefersReducedMotion, whenLoaded } from "@/lib/motion";
 import { LiveClock } from "./LiveClock";
+import { HeroField } from "./HeroField";
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -50,6 +51,8 @@ export function Hero() {
           <LiveClock />
         </div>
       </div>
+
+      <HeroField />
 
       <div className="-mx-6 border-b border-fg md:-mx-10">
         <div className="h-[0.82em] overflow-hidden px-6 text-[calc((100vw-3rem)/7.8)] md:px-10 md:text-[calc((100vw-5rem)/7.8)]">
