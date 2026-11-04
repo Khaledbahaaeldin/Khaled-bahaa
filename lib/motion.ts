@@ -16,3 +16,14 @@ export function hasFinePointer(): boolean {
     window.matchMedia("(hover: hover)").matches
   );
 }
+
+/** Runs `run` once the preloader has finished, or at once if it never ran. Returns a cancel function. */
+export function whenLoaded(run: () => void): () => void {
+  const root = document.documentElement;
+  if (!root.classList.contains("motion-ok") || root.classList.contains("kb-loaded")) {
+    run();
+    return () => {};
+  }
+  window.addEventListener("kb:loaded", run, { once: true });
+  return () => window.removeEventListener("kb:loaded", run);
+}

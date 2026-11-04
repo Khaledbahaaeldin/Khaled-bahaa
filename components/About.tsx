@@ -15,7 +15,7 @@ export function About() {
             width={640}
             height={640}
             sizes="(min-width: 768px) 22vw, 60vw"
-            className="aspect-[4/5] w-full max-w-[240px] object-cover grayscale contrast-105"
+            className="aspect-[4/5] w-full max-w-[240px] object-cover"
           />
         </div>
 

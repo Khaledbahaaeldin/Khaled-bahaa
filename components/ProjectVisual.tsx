@@ -1,25 +1,6 @@
 import Image from "next/image";
 import type { ProjectSlug } from "@/content/types";
 
-function MindexMark() {
-  const nodes = [
-    [70, 60], [200, 40], [330, 60],
-    [70, 200], [200, 220], [330, 200],
-  ];
-  return (
-    <svg viewBox="0 0 400 260" className="h-full w-full" fill="none" stroke="var(--fg)" strokeWidth="1.2" aria-hidden="true">
-      {nodes.map(([x, y]) => (
-        <line key={`l${x}-${y}`} x1="200" y1="130" x2={x} y2={y} opacity="0.35" />
-      ))}
-      {nodes.map(([x, y]) => (
-        <rect key={`n${x}-${y}`} x={x - 26} y={y - 18} width="52" height="36" rx="8" fill="var(--panel)" />
-      ))}
-      <circle cx="200" cy="130" r="38" fill="var(--accent)" stroke="none" />
-      <circle cx="200" cy="130" r="54" opacity="0.4" />
-    </svg>
-  );
-}
-
 function LiteraryHubMark() {
   const xs = [50, 120, 190, 260, 330];
   return (
@@ -69,15 +50,35 @@ function EmberbyteShots() {
   );
 }
 
+function MindexShots() {
+  const frame = "absolute aspect-[16/10] w-[58%] overflow-hidden rounded-lg border border-line shadow-2xl";
+  return (
+    <>
+      <Image
+        src="/images/mindex-light.png"
+        alt="Mindex home screen in the light theme: a greeting and a box to ask anything about your documents"
+        width={1440}
+        height={900}
+        sizes="(min-width: 768px) 32vw, 70vw"
+        className={`${frame} left-[7%] top-[18%] object-cover`}
+      />
+      <Image
+        src="/images/mindex-app.png"
+        alt="Mindex home screen in the dark theme"
+        width={1886}
+        height={960}
+        sizes="(min-width: 768px) 32vw, 70vw"
+        className={`${frame} bottom-[18%] right-[7%] object-cover`}
+      />
+    </>
+  );
+}
+
 export function ProjectVisual({ slug }: { slug: ProjectSlug }) {
   return (
     <div data-parallax className="absolute inset-[-8%]">
       {slug === "emberbyte" && <EmberbyteShots />}
-      {slug === "mindex" && (
-        <div className="h-full w-full p-[13%]">
-          <MindexMark />
-        </div>
-      )}
+      {slug === "mindex" && <MindexShots />}
       {slug === "literaryhub" && (
         <div className="h-full w-full p-[13%]">
           <LiteraryHubMark />

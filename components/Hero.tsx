@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { profile } from "@/content/profile";
-import { ease, prefersReducedMotion } from "@/lib/motion";
+import { ease, prefersReducedMotion, whenLoaded } from "@/lib/motion";
 import { LiveClock } from "./LiveClock";
 
 export function Hero() {
@@ -11,19 +11,25 @@ export function Hero() {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-hero-name]",
-        { yPercent: 110, opacity: 1 },
-        { yPercent: 0, duration: 1.5, ease: "power4.out", delay: 0.1 },
-      );
-      gsap.fromTo(
-        "[data-reveal]",
-        { opacity: 0, y: 22 },
-        { opacity: 1, y: 0, duration: 1, ease, stagger: 0.1, delay: 0.45 },
-      );
-    }, root);
-    return () => ctx.revert();
+    let ctx: gsap.Context | undefined;
+    const cancel = whenLoaded(() => {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          "[data-hero-name]",
+          { yPercent: 110, opacity: 1 },
+          { yPercent: 0, duration: 1.5, ease: "power4.out", delay: 0.1 },
+        );
+        gsap.fromTo(
+          "[data-reveal]",
+          { opacity: 0, y: 22 },
+          { opacity: 1, y: 0, duration: 1, ease, stagger: 0.1, delay: 0.45 },
+        );
+      }, root);
+    });
+    return () => {
+      cancel();
+      ctx?.revert();
+    };
   }, []);
 
   return (

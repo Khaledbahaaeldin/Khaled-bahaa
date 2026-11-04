@@ -5,6 +5,7 @@ import { ThemeScript } from "@/components/ThemeScript";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Cursor } from "@/components/Cursor";
 import { SkipLink } from "@/components/SkipLink";
+import { Preloader } from "@/components/Preloader";
 import { Header } from "@/components/Header";
 import { TransitionBoundary } from "@/components/TransitionBoundary";
 import "./globals.css";
@@ -37,6 +38,7 @@ export default function RootLayout({
         <ThemeScript />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <Preloader />
         <SkipLink />
         <Header />
         <SmoothScroll>{children}</SmoothScroll>
