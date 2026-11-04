@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import type { Project } from "@/content/types";
+import { TransitionLink } from "./TransitionLink";
 import { ProjectVisual } from "./ProjectVisual";
 
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
@@ -21,9 +21,9 @@ export function ProjectRow({ project, index }: { project: Project; index: number
       {project.title}
     </a>
   ) : (
-    <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+    <TransitionLink href={href} className="after:absolute after:inset-0 after:content-['']">
       {project.title}
-    </Link>
+    </TransitionLink>
   );
 
   return (
@@ -92,7 +92,11 @@ export function ProjectRow({ project, index }: { project: Project; index: number
         </div>
       </div>
 
-      <div className="h-[0.82em] overflow-hidden px-6 md:px-10" style={{ fontSize: titleSize }} aria-hidden="true">
+      <div
+        className={`${/[gjpqy]/.test(project.title) ? "h-[1em]" : "h-[0.82em]"} overflow-hidden px-6 md:px-10`}
+        style={{ fontSize: titleSize }}
+        aria-hidden="true"
+      >
         <div data-row-title className="whitespace-nowrap font-medium leading-none tracking-[-0.055em]">
           {project.title}
         </div>

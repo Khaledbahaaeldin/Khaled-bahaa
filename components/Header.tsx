@@ -1,14 +1,22 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { profile } from "@/content/profile";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
+  // Anchors are hash-only on the home page and absolute elsewhere.
+  const prefix = usePathname() === "/" ? "" : "/";
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 text-white mix-blend-difference md:px-10">
       <div className="flex items-center gap-3 text-sm md:gap-4 md:text-base">
-        <span>{profile.name}</span>
+        <a href={`${prefix}#top`} className="hover:opacity-60">
+          {profile.name}
+        </a>
         <span aria-hidden="true" className="hidden h-px w-6 bg-current md:block" />
         <a
-          href="#work"
+          href={`${prefix}#work`}
           data-cursor="view"
           data-cursor-label="Work"
           aria-label="Scroll to work"
@@ -23,8 +31,8 @@ export function Header() {
         </a>
       </div>
       <nav aria-label="Primary" className="flex items-center gap-5 text-sm md:gap-8 md:text-base">
-        <a href="#about" className="hover:opacity-60">About</a>
-        <a href="#contact" className="hover:opacity-60">Contact</a>
+        <a href={`${prefix}#about`} className="hover:opacity-60">About</a>
+        <a href={`${prefix}#contact`} className="hover:opacity-60">Contact</a>
         <ThemeToggle />
       </nav>
     </header>

@@ -73,8 +73,16 @@ export function ProjectVisual({ slug }: { slug: ProjectSlug }) {
   return (
     <div data-parallax className="absolute inset-[-8%]">
       {slug === "emberbyte" && <EmberbyteShots />}
-      {slug === "mindex" && <MindexMark />}
-      {slug === "literaryhub" && <LiteraryHubMark />}
+      {slug === "mindex" && (
+        <div className="h-full w-full p-[13%]">
+          <MindexMark />
+        </div>
+      )}
+      {slug === "literaryhub" && (
+        <div className="h-full w-full p-[13%]">
+          <LiteraryHubMark />
+        </div>
+      )}
     </div>
   );
 }

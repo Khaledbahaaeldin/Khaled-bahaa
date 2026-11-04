@@ -78,7 +78,10 @@ body {
 
 /* Elements GSAP reveals; visible by default, hidden only when motion is allowed. */
 html.motion-ok [data-reveal],
-html.motion-ok [data-hero-name] {
+html.motion-ok [data-hero-name],
+html.motion-ok [data-row-title],
+html.motion-ok [data-node],
+html.motion-ok [data-draw] {
   opacity: 0;
 }
 
