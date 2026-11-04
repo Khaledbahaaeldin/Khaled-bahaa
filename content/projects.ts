@@ -22,6 +22,7 @@ export const projects: Project[] = [
       "Reproducible-build check in CI; the build passed F-Droid's own pipeline",
       "v1.0 in three weeks; 140+ downloads in the first two weeks",
     ],
+    highlights: ["v1.0 in 3 weeks", "140+ downloads in 2 weeks", "No internet permission"],
     links: [
       { label: "Repository", href: "https://github.com/Khaledbahaaeldin/Emberbyte" },
       { label: "Website", href: "https://emberbyte-site.vercel.app" },
@@ -47,6 +48,7 @@ export const projects: Project[] = [
       "Dual-database layer (PostgreSQL and ChromaDB) for intensive AI workloads and real-time state sync",
       "Fault-tolerant third-party API integrations and multimodal ingestion, hardened for real-world deployment",
     ],
+    highlights: ["295 endpoints", "6 services", "85K+ LOC"],
     caseStudy: {
       problem:
         "People work inside documents, not chat boxes. Mindex lets them upload files and talk to them, with answers that point back to the page they came from. The hard part is keeping that fast and reliable once real users and real files show up.",
@@ -94,6 +96,7 @@ export const projects: Project[] = [
       "Integrated 5 AI models: SDXL Turbo (covers), JAIS 13B (Arabic restricted-topic detection), T5-Small (summarization, Rouge F1 0.95), MongoDB vector search (plagiarism), gTTS (audiobooks)",
       "Survey (n=12): 92% positive sentiment, 94% recommend",
     ],
+    highlights: ["Team of 4", "5 AI models", "Grade A+"],
     caseStudy: {
       problem:
         "An Arabic literature platform where authors upload their work and readers can read it or listen to it, with AI handling the parts that are slow or hard to do by hand.",
@@ -134,5 +137,6 @@ export const projects: Project[] = [
     accent: "#111111",
     stack: ["Python", "Flask", "NLTK", "Google Translate API", "SuperTokens", "MongoDB Atlas"],
     facts: ["7 Docker services", "Dark-mode UI and analytics dashboard"],
+    highlights: ["7 services"],
   },
 ];

@@ -21,6 +21,7 @@ export type Project = {
   accent: string;
   stack: string[];
   facts: string[];
+  highlights: string[];
   links?: { label: string; href: string }[];
   caseStudy?: CaseStudyCopy;
 };

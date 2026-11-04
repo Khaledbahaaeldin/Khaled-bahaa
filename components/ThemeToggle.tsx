@@ -20,7 +20,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label="Toggle theme"
       data-cursor="view"
-      className={`group inline-flex h-8 w-8 items-center justify-center rounded-full border border-line transition-colors hover:border-fg ${className}`}
+      className={`group inline-flex h-8 w-8 items-center justify-center rounded-full border border-current transition-opacity hover:opacity-60 ${className}`}
     >
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
         <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" strokeWidth="1.2" />
