@@ -35,6 +35,10 @@ Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the deploy
 - **The CV PDF** in `public/` contains a phone number and military-service status. Replace it with the version you want public before deploying.
 - **Case-study content** only uses facts from the CV. Mindex is a private product, so nothing internal is shown.
 
+## Measured
+
+Lighthouse on the production build (desktop defaults, 2026-11-04): home 95 performance / 100 accessibility / 100 best practices / 100 SEO; `/work/mindex` 98 / 100 / 100 / 100. Layout shift 0. axe reports no serious or critical issues in either theme.
+
 ## Deploy
 
 Push to GitHub and import the repository in Vercel. Set `NEXT_PUBLIC_SITE_URL` in the project's environment variables. No other configuration is needed.
