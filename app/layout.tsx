@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import { ThemeScript } from "@/components/ThemeScript";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { Cursor } from "@/components/Cursor";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,7 +34,8 @@ export default function RootLayout({
         <ThemeScript />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
+        <Cursor />
       </body>
     </html>
   );
