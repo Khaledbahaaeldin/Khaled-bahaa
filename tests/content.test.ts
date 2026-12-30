@@ -10,6 +10,7 @@ describe("content pinned to the design spec", () => {
     expect(projects.map((p) => p.slug)).toEqual([
       "emberbyte",
       "mindex",
+      "budzy",
       "literaryhub",
       "translation-platform",
     ]);
@@ -22,6 +23,25 @@ describe("content pinned to the design spec", () => {
     const hrefs = (e.links ?? []).map((l) => l.href);
     expect(hrefs).toContain("https://github.com/Khaledbahaaeldin/Emberbyte");
     expect(hrefs).toContain("https://emberbyte-site.vercel.app");
+  });
+
+  it("budzy is a card with repo and site links, repo first", () => {
+    const b = find("budzy");
+    expect(b.kind).toBe("card");
+    expect(b.accent).toBe("#006972");
+    expect(b.caseStudy).toBeUndefined();
+    expect(b.links).toEqual([
+      { label: "Repository", href: "https://github.com/Khaledbahaaeldin/Budzy" },
+      { label: "Website", href: "https://budzy.vercel.app" },
+    ]);
+  });
+
+  it("budzy credits BudBuddy and is honest about what was tested", () => {
+    const b = find("budzy");
+    expect(b.summary).toContain("BudBuddy");
+    const text = b.facts.join(" ");
+    expect(text).toContain("Buds2 Pro and Soundcore Liberty 5; the other models still need testers");
+    expect(JSON.stringify(b)).not.toMatch(/download/i);
   });
 
   it("mindex and literaryhub are case studies; only mindex has a live site", () => {

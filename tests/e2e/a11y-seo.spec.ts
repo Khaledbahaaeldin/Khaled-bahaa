@@ -13,7 +13,7 @@ test.describe("without JavaScript", () => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("Khaled Bahaaeldin");
     await expect(page.getByText("I build AI systems that stay up")).toBeVisible();
-    for (const title of ["Emberbyte", "Mindex IO", "LiteraryHub"]) {
+    for (const title of ["Emberbyte", "Mindex IO", "Budzy", "LiteraryHub"]) {
       await expect(page.locator("h3", { hasText: title })).toBeVisible();
     }
   });
@@ -24,6 +24,7 @@ test("sitemap lists the case studies", async ({ request }) => {
   expect(body).toContain("/work/mindex");
   expect(body).toContain("/work/literaryhub");
   expect(body).not.toContain("/work/emberbyte");
+  expect(body).not.toContain("/work/budzy");
 });
 
 test("open graph image is declared", async ({ page }) => {

@@ -1,6 +1,6 @@
 import type { Project } from "./types";
 
-// Every number below comes from the CV or the Emberbyte repo.
+// Every number below comes from the CV, the Emberbyte repo or the Budzy repo.
 // Prose marked REVIEW COPY is drafted from those facts; Khaled approves it before launch.
 export const projects: Project[] = [
   {
@@ -77,6 +77,33 @@ export const projects: Project[] = [
         "A containerized backend of 6 services built for high availability",
       ],
     },
+  },
+  {
+    // REVIEW COPY. Facts come from the Budzy repo, not the CV. Always credit BudBuddy.
+    slug: "budzy",
+    title: "Budzy",
+    kind: "card",
+    year: "2026",
+    role: "Creator & Maintainer",
+    disciplines: ["Open source", "Android", "Bluetooth"],
+    summary:
+      "A free Android app that controls Galaxy Buds and Soundcore earbuds without the maker's app. Redesigned from the open-source BudBuddy.",
+    accent: "#006972",
+    stack: ["Kotlin", "Jetpack Compose", "Material 3 Expressive", "Glance", "Bluetooth", "GitHub Actions"],
+    facts: [
+      "Knows 18 earbud models: 14 Galaxy Buds and 4 Soundcore",
+      "Tested on real Galaxy Buds2 Pro and Soundcore Liberty 5; the other models still need testers",
+      "Music rules change the equalizer and noise control to match a song, artist or genre",
+      "Experimental head gestures on some Galaxy Buds: nod to pause, shake to skip",
+      "Home-screen widgets, a Quick Settings tile and four languages",
+      "350+ automated tests, run by GitHub Actions on every app change",
+      "GPL-3.0, with no account, ads or tracking",
+    ],
+    highlights: ["18 earbud models", "350+ tests", "No account or ads"],
+    links: [
+      { label: "Repository", href: "https://github.com/Khaledbahaaeldin/Budzy" },
+      { label: "Website", href: "https://budzy.vercel.app" },
+    ],
   },
   {
     slug: "literaryhub",

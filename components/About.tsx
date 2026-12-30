@@ -26,7 +26,7 @@ export function About() {
           {/* REVIEW COPY: drafted from the CV; Khaled approves before launch. */}
           <p data-reveal className="max-w-[30ch] text-3xl leading-[1.2] tracking-tight md:text-4xl lg:text-5xl">
             I&apos;m a software engineer in Alexandria. I lead architecture on a production AI
-            platform, teach AI and web development, and maintain a privacy-first open-source app.
+            platform, teach AI and web development, and maintain two open-source Android apps.
           </p>
           <p data-reveal className="max-w-[56ch] text-lg leading-relaxed text-muted">
             I came to this through robotics: before shipping AI products I was writing ROS nodes

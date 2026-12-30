@@ -1,6 +1,7 @@
 export type ProjectSlug =
   | "emberbyte"
   | "mindex"
+  | "budzy"
   | "literaryhub"
   | "translation-platform";
 

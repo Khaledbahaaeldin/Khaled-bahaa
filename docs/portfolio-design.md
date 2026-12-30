@@ -14,16 +14,17 @@ Source: Khaled_Bahaa_NOV2026_CV.pdf (2 years' experience; fix CV's wrong GitHub 
 - Teaching Assistant, Alamein International University (Jan 2026–present): AIE418 Selected Topics in AI 2 and Web Programming (LLMs, RAG, agent architectures); mentoring.
 - Intern, Virginia Tech (Egypt) 2023: UniRoom dormitory booking app (-70% booking time, +50% satisfaction).
 - Intern, LARRI, University of Louisville 2022: TIAGo robot; 10+ ROS nodes (C++/Python), MoveIt!/OctoMap.
-- Projects: Emberbyte (open source, GPL-3.0), LiteraryHub (graduation project, A+), Microservices Translation & Summarization Platform.
+- Projects: Emberbyte (open source, GPL-3.0), Budzy (open source, GPL-3.0; from its repository, not the CV), LiteraryHub (graduation project, A+), Microservices Translation & Summarization Platform.
 - Education: BSc CS (Software Engineering), AIU, 2020–2025. Spoken: Arabic (native), English (fluent), French (basic).
 - Public contact: email khaled.b.20251@gmail.com, LinkedIn linkedin.com/in/Khaledbahaaeldin, GitHub Khaledbahaaeldin. Phone number is NOT published.
 
-### Case-study source material (from the CV; the builder uses only this, plus Emberbyte's public repo)
+### Case-study source material (from the CV; the builder uses only this, plus the public Emberbyte and Budzy repos)
 
 - **Mindex IO** (private, employer's product; say only what the CV says, plus the public product description: an AI document-chat platform with document viewer, page-referenced answers, voice): lead end-to-end architecture, own an 85K+ LOC TypeScript/TSX codebase across an agile team; containerized backend (Docker Compose, 6 services) serving 295 endpoints across 29 router modules with high availability; async task queues (Celery, Redis) and a dual-DB layer (PostgreSQL, ChromaDB) for intensive AI workloads and real-time state sync; fault-tolerant third-party integrations and multimodal ingestion hardened for real-world deployment. No internal names, hosts, customers or numbers beyond these.
 - **LiteraryHub** (graduation project, grade A+, Sep 2024–Jun 2025): Application Services Team Lead of a team of 4; owned audio streaming, the author upload pipeline, integration tests, and QA sign-off across 5 GitHub repos; audiobook streaming on MongoDB GridFS + Node.js and the end-to-end author pipeline with an AI restricted-topics detection model; integrated 5 AI models: SDXL Turbo (covers), JAIS 13B (Arabic restricted-topic detection), T5-Small (summarization, Rouge F1 0.95), MongoDB vector search (plagiarism), gTTS (audiobooks). Survey (n=12): 92% positive sentiment, 94% recommend.
 - **Microservices Translation & Summarization Platform** (Feb–Jun 2024): EN↔AR, 7 Docker services, dark-mode UI with analytics dashboard; Python, Flask, NLTK, Google Translate API, SuperTokens, MongoDB Atlas. Shown as a small "More work" item, not a case study.
 - **Emberbyte**: facts from github.com/Khaledbahaaeldin/Emberbyte and its README; website emberbyte-site.vercel.app; CV adds 1,000+ automated tests, reproducible-build CI check, F-Droid-passing build, v1.0 in three weeks, 140+ downloads in two weeks.
+- **Budzy** (added 2026-12-30): facts from github.com/Khaledbahaaeldin/Budzy and its README, not the CV; website budzy.vercel.app. A free Android app for Galaxy Buds and some Soundcore earbuds, and a full redesign of BudBuddy by Ben Ege Deniz. Always credit BudBuddy; never say it was built from zero. It knows 18 models, but only Galaxy Buds2 Pro and Soundcore Liberty 5 are tested on real pairs, so never claim all 18 are tested. No download counts yet.
 
 ## Goals
 
@@ -49,19 +50,19 @@ Source: Khaled_Bahaa_NOV2026_CV.pdf (2 years' experience; fix CV's wrong GitHub 
 
 - Monochrome, light and dark, fluid animation, strong UX.
 - First screen: "Type-first" (direction A): oversized name cropped by a hairline, tiny header, one sentence, round custom cursor.
-- Projects: Emberbyte = card linking out to repo and website. Mindex and LiteraryHub (no public links) = full case-study pages entered by scroll/transition.
-- Visuals for case studies are designed by Claude (diagrams, abstract illustration); Emberbyte uses its real public screenshots.
+- Projects: Emberbyte and Budzy = cards linking out to repo and website, no case study. Mindex and LiteraryHub (no public links) = full case-study pages entered by scroll/transition.
+- Visuals for case studies are designed by Claude (diagrams, abstract illustration); Emberbyte and Budzy use their real public screenshots.
 - Tech is handed to Claude.
 
 ## My calls (please check)
 
 - Stack: Next.js (App Router) + TypeScript, GSAP for choreography, Lenis smooth scroll, hosted on Vercel.
 - Theme: follows system preference by default, with a manual toggle; both themes designed, not inverted.
-- Project order: Emberbyte, Mindex, LiteraryHub.
+- Project order: Emberbyte, Mindex, Budzy, LiteraryHub, then the Translation platform under "More work" (Budzy's place decided by Khaled, 2026-12-30).
 - Header: name + circled ↓ left; About, Writing, Contact right. "Writing" appears only when there is content (hidden at launch).
 - Sections: Hero, Work, About (short story + CV timeline + Teaching), Contact. A downloadable CV link.
 - Custom circular cursor on pointer devices only; native cursor on touch.
-- Accent: Emberbyte orange (#FF7A3D) appears only on the Emberbyte card/cursor; Mindex and LiteraryHub get their own single muted accent each, chosen at build time.
+- Accent: Emberbyte orange (#FF7A3D) appears only on the Emberbyte card/cursor and Budzy's own teal (#006972) only on the Budzy card/cursor; Mindex and LiteraryHub get their own single muted accent each, chosen at build time.
 - Case studies are their own routes (`/work/mindex`, `/work/literaryhub`) entered with a shared-element/page transition from the Work list; back button and deep links work; the transition is skipped under reduced motion.
 - Copy: Claude drafts the hero sentence and About story from the CV facts only; Khaled reviews all copy before launch.
 - Contact: a mailto plus social links, no form, no backend. Writing: nothing scaffolded.

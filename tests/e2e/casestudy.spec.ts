@@ -34,7 +34,7 @@ test("open from home, then back returns to the work list", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Mindex IO");
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator("[data-row]")).toHaveCount(3);
+  await expect(page.locator("[data-row]")).toHaveCount(4);
 });
 
 test("next project link loops between the case studies", async ({ page }) => {

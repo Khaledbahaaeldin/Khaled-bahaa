@@ -25,7 +25,7 @@ Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the deploy
 | `components/` | Hero, work list, case-study template, diagrams, About, Contact, cursor and smooth scroll. |
 | `app/work/[slug]/` | Case-study routes, generated from the `case-study` entries in `content/projects.ts`. |
 | `lib/` | Theme, motion helpers, view-transition helper. |
-| `public/` | Portrait, Emberbyte screenshots, CV PDF. |
+| `public/` | Portrait, Emberbyte, Mindex and Budzy screenshots, CV PDF. |
 
 ## Things to know
 

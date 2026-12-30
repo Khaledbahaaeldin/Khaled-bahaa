@@ -74,11 +74,39 @@ function MindexShots() {
   );
 }
 
+function BudzyShots() {
+  return (
+    <>
+      <div
+        className="absolute left-1/2 top-1/2 aspect-square w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: "var(--accent)" }}
+      />
+      <Image
+        src="/images/budzy-rules.webp"
+        alt="Budzy rules screen with rules for podcast, jazz and techno"
+        width={640}
+        height={1421}
+        sizes="(min-width: 768px) 20vw, 40vw"
+        className="absolute left-[16%] top-[26%] w-[32%] -rotate-[5deg] rounded-[8%] shadow-2xl"
+      />
+      <Image
+        src="/images/budzy-home.webp"
+        alt="Budzy home screen with Buds2 Pro inside a ring of three battery levels"
+        width={640}
+        height={1421}
+        sizes="(min-width: 768px) 20vw, 40vw"
+        className="absolute right-[16%] top-[14%] w-[32%] rotate-[4deg] rounded-[8%] shadow-2xl"
+      />
+    </>
+  );
+}
+
 export function ProjectVisual({ slug }: { slug: ProjectSlug }) {
   return (
     <div data-parallax className="absolute inset-[-8%]">
       {slug === "emberbyte" && <EmberbyteShots />}
       {slug === "mindex" && <MindexShots />}
+      {slug === "budzy" && <BudzyShots />}
       {slug === "literaryhub" && (
         <div className="h-full w-full p-[13%]">
           <LiteraryHubMark />
