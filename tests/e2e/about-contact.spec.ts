@@ -34,12 +34,12 @@ test("the portrait has descriptive alt text", async ({ page }) => {
 
 test("social links open in a new tab safely", async ({ page }) => {
   await page.goto("/");
-  for (const name of [/LinkedIn/, /GitHub/]) {
-    const link = page.getByRole("link", { name });
+  for (const name of ["LinkedIn", "GitHub"]) {
+    const link = page.getByRole("link", { name, exact: true });
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
   }
-  await expect(page.getByRole("link", { name: /GitHub/ })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute(
     "href",
     "https://github.com/Khaledbahaaeldin",
   );
@@ -49,8 +49,19 @@ test("about shows the portrait and the numbers from the projects", async ({ page
   await page.goto("/");
   await expect(page.getByRole("img", { name: /Portrait of Khaled/ })).toBeAttached();
   const numbers = page.locator("#about dl").first();
+  // They count up once they are on screen.
+  await expect(page.locator("html")).toHaveClass(/lenis/);
+  await numbers.scrollIntoViewIfNeeded();
   await expect(numbers).toContainText("85K+");
   await expect(numbers).toContainText("295");
   await expect(numbers).toContainText("140+");
   await expect(numbers).toContainText("92%");
+});
+
+test("the email address can be copied", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Copy email address" }).click();
+  await expect(page.getByRole("status")).toHaveText("Email address copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("khaled.b.20251@gmail.com");
 });

@@ -22,7 +22,7 @@ Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the deploy
 | Path | What |
 |:--|:--|
 | `content/` | All copy and facts: `projects.ts`, `timeline.ts`, `skills.ts`, `profile.ts`. Tests pin these to the CV. |
-| `components/` | Hero, work list, case-study template, diagrams, About, Contact, cursor and smooth scroll. |
+| `components/` | Hero dot field, the Bahaa Labs stage, team work, case-study template, diagrams, About, Contact, cursor and smooth scroll. |
 | `app/work/[slug]/` | Case-study routes, generated from the `case-study` entries in `content/projects.ts`. |
 | `lib/` | Theme, motion helpers, view-transition helper. |
 | `public/` | Portrait, Emberbyte, Mindex and Budzy screenshots, CV PDF. |

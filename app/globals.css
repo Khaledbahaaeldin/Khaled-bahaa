@@ -3,11 +3,11 @@
 /* Monochrome tokens. Color enters only through --accent, set per project. */
 :root,
 :root[data-theme="light"] {
-  --bg: #efede8;
+  --bg: #f4f2ed;
   --fg: #111111;
-  --muted: #6a6963;
-  --line: rgba(17, 17, 17, 0.2);
-  --panel: #e4e1da;
+  --muted: #63625c;
+  --line: rgba(17, 17, 17, 0.12);
+  --panel: #e9e6df;
   --accent: #111111;
   color-scheme: light;
 }
@@ -33,6 +33,11 @@
     --accent: #e8e6e0;
     color-scheme: dark;
   }
+}
+
+:root {
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
@@ -69,17 +74,112 @@ body {
 }
 
 .label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  line-height: 1.45;
   color: var(--muted);
+}
+
+/* A framed surface: a shallow tray with a panel set into it, corners concentric. */
+.tray {
+  padding: 0.5rem;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 6%, transparent);
+}
+.tray > .inlay {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* Pressing anything pressable gives a little. */
+.press {
+  transition: transform 160ms var(--ease-snap), background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* A pill with its arrow in a well of its own; the arrow leads on hover. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 2.875rem;
+  padding: 0.3125rem 0.3125rem 0.3125rem 1.25rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill > .well {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.pill svg {
+  transition: transform 220ms var(--ease-snap);
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .well svg,
+  .group:hover .pill svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Bahaa Labs: every layer sticks, so each product slides over the last one. */
+.labs-word {
+  font-size: min(calc((100vw - 3rem) / 4.95), 36svh);
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-left: -0.05em;
+}
+@media (min-width: 768px) {
+  .labs-word {
+    font-size: min(calc((100vw - 5rem) / 4.95), 36svh);
+  }
+}
+.labs-layer {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.labs-hold {
+  height: 55svh;
+}
+@media (max-height: 599px) {
+  .labs-layer {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+  .labs-hold {
+    display: none;
+  }
+}
+
+/* The Mindex window follows the site's theme. */
+.theme-dark-shot {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 700ms var(--ease-move);
+}
+:root[data-theme="dark"] .theme-dark-shot {
+  clip-path: inset(0);
+}
+
+/* Switching theme opens the new one from the button that was pressed. */
+html.theme-switch::view-transition-old(root),
+html.theme-switch::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Elements GSAP reveals; visible by default, hidden only when motion is allowed. */
 html.motion-ok [data-reveal],
 html.motion-ok [data-hero-name],
-html.motion-ok [data-row-title],
 html.motion-ok [data-node],
 html.motion-ok [data-draw] {
   opacity: 0;

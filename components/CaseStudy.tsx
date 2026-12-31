@@ -52,7 +52,7 @@ export function CaseStudy({ project }: { project: Project }) {
 
         <div className="border-b border-fg">
           <div
-            className="h-[0.82em] overflow-hidden px-6 md:px-10"
+            className={`${/[gjpqy]/.test(project.title) ? "h-[1.02em]" : "h-[0.82em]"} overflow-hidden px-6 md:px-10`}
             style={{ fontSize: titleSize, viewTransitionName: "project-title" }}
           >
             <h1 className="whitespace-nowrap font-medium leading-none tracking-[-0.055em]">

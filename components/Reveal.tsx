@@ -19,8 +19,8 @@ export function Reveal({ children, className }: { children: ReactNode; className
         onEnter: (batch) =>
           gsap.fromTo(
             batch,
-            { opacity: 0, y: 28 },
-            { opacity: 1, y: 0, duration: 0.9, ease, stagger: 0.08 },
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.7, ease, stagger: 0.06 },
           ),
       });
     }, ref);

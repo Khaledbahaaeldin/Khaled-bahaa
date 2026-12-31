@@ -81,3 +81,14 @@ Source: Khaled_Bahaa_NOV2026_CV.pdf (2 years' experience; fix CV's wrong GitHub 
 ## Left to the builder
 
 Exact type choices, easing curves and durations, grid, diagram art direction, copywriting polish (using the facts above only), folder/component structure, SEO/OG image, analytics (none by default), domain wiring.
+
+## Redesign, 31 December 2026
+
+This replaces the page layout described above. The content rules, case-study routes and accessibility rules still apply.
+
+- **Idea:** the parent stays and the products pass through it. Bahaa Labs is pinned at full width while each product's colour wipes in behind its name.
+- **Order:** Hero, Bahaa Labs (Emberbyte, Budzy), Work with a team (Mindex IO, LiteraryHub), About, Contact.
+- **Bahaa Labs:** plain text with no link or logo until it has its own site. Never call it a company. A product joins the stage by setting `maker: "Bahaa Labs"` in `content/projects.ts`, adding two screenshots and a text colour in `LabsStage.tsx`.
+- **Hero:** the dot field draws a mark for each project (`lib/marks.ts`). It is monochrome until a project is pointed at.
+- **Colour:** belongs to products only. The site and Bahaa Labs stay warm black and off-white.
+- **Motion:** the stage works as plain sticky panels without scripts. The steady name needs a mouse; on touch the panels slide over each other. Reduced motion and short screens get no scroll effects. Theme changes open from the button for a pointer and are instant from the keyboard.

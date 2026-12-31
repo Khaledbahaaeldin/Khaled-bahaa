@@ -40,16 +40,8 @@ test.describe("axe", () => {
       test(`${path} has no serious violations in ${theme}`, async ({ page }) => {
         await page.addInitScript((t) => localStorage.setItem("kb-theme", t), theme);
         await page.goto(path);
-        // The header is white text with mix-blend-mode: difference, which inverts
-        // against whatever is behind it. axe cannot compute blend modes and reads it
-        // as white on off-white, so the header skips the contrast rule only; every
-        // other rule still runs on it. Real contrast was checked in both themes.
-        const body = await new AxeBuilder({ page }).exclude("header").analyze();
-        const header = await new AxeBuilder({ page })
-          .include("header")
-          .disableRules(["color-contrast"])
-          .analyze();
-        const bad = [...body.violations, ...header.violations].filter(
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        const bad = violations.filter(
           (v) => v.impact === "serious" || v.impact === "critical",
         );
         expect(bad.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);

@@ -49,8 +49,9 @@ export function AboutPortrait() {
   }, []);
 
   return (
-    <figure className="w-full md:sticky md:top-24">
-      <div ref={frame} className="relative aspect-[4/5] w-full overflow-hidden bg-panel md:max-h-[calc(100svh-11rem)]">
+    <figure className="w-full md:sticky md:top-28">
+      <div className="tray">
+      <div ref={frame} className="inlay relative aspect-[4/5] w-full bg-panel md:max-h-[calc(100svh-10rem)]">
         <div ref={img} className="absolute inset-0 will-change-transform">
           <Image
             src="/images/khaled.jpg"
@@ -61,12 +62,8 @@ export function AboutPortrait() {
             className="object-cover object-[52%_50%]"
           />
         </div>
-        <span className="label absolute left-3 top-3 text-white mix-blend-difference">Fig. 01</span>
       </div>
-      <figcaption className="label mt-4 flex items-center justify-between gap-4 border-t border-line pt-3">
-        <span>Khaled Bahaaeldin</span>
-        <span>Alexandria, Egypt</span>
-      </figcaption>
+      </div>
     </figure>
   );
 }

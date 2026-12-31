@@ -9,8 +9,8 @@ describe("content pinned to the design spec", () => {
   it("lists projects in the spec order", () => {
     expect(projects.map((p) => p.slug)).toEqual([
       "emberbyte",
-      "mindex",
       "budzy",
+      "mindex",
       "literaryhub",
       "translation-platform",
     ]);
@@ -42,6 +42,10 @@ describe("content pinned to the design spec", () => {
     const text = b.facts.join(" ");
     expect(text).toContain("Buds2 Pro and Soundcore Liberty 5; the other models still need testers");
     expect(JSON.stringify(b)).not.toMatch(/download/i);
+  });
+
+  it("only emberbyte and budzy are Bahaa Labs products", () => {
+    expect(projects.filter((p) => p.maker === "Bahaa Labs").map((p) => p.slug)).toEqual(["emberbyte", "budzy"]);
   });
 
   it("mindex and literaryhub are case studies; only mindex has a live site", () => {

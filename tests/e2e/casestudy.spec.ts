@@ -27,14 +27,14 @@ test("an unknown route is a styled 404 that links home", async ({ page }) => {
 
 test("open from home, then back returns to the work list", async ({ page }) => {
   await page.goto("/");
-  const link = page.locator("[data-row]").nth(1).locator("h3 a");
+  const link = page.locator("#mindex h3 a");
   await link.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/work\/mindex$/);
   await expect(page.locator("h1")).toHaveText("Mindex IO");
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator("[data-row]")).toHaveCount(4);
+  await expect(page.locator("#work article")).toHaveCount(2);
 });
 
 test("next project link loops between the case studies", async ({ page }) => {

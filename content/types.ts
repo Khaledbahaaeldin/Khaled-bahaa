@@ -17,6 +17,8 @@ export type Project = {
   kind: "card" | "case-study" | "minor";
   year: string;
   role: string;
+  /** The name the product ships under. Bahaa Labs products share one stage on the home page. */
+  maker?: "Bahaa Labs";
   disciplines: string[];
   summary: string;
   accent: string;
